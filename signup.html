@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - Edu Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="auth-body">
+    <div class="auth-container signup-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-section">
+                    <img src="assets/images/edu_track_logo.png" alt="Edu Track" class="auth-logo">
+                </div>
+                <h2>انضم إلينا</h2>
+                <p>إنشاء حساب جديد والبدء في رحلة التعلم</p>
+            </div>
+
+            <div class="auth-form-container">
+                <form id="signupForm" class="auth-form">
+                    <div class="role-selection-section">
+                        <label class="section-label"><i class="fas fa-user-check"></i> اختر نوع حسابك</label>
+                        <div class="role-selector-enhanced">
+                            <label class="role-card">
+                                <input type="radio" name="userRole" value="student" checked>
+                                <div class="role-card-content">
+                                    <div class="role-icon"><i class="fas fa-user-graduate"></i></div>
+                                    <div class="role-info">
+                                        <h3>طالب</h3>
+                                        <p>تعلم من أفضل المعلمين</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="userRole" value="teacher">
+                                <div class="role-card-content">
+                                    <div class="role-icon"><i class="fas fa-chalkboard-user"></i></div>
+                                    <div class="role-info">
+                                        <h3>معلم</h3>
+                                        <p>شارك خبرتك وعلمك</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> اسم المستخدم</label>
+                        <input type="text" id="username" required placeholder="اختر اسم مستخدم" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="email" required placeholder="أدخل بريدك الإلكتروني" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <input type="password" id="password" required placeholder="أدخل كلمة المرور" class="form-input">
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-signup-submit">
+                        <i class="fas fa-user-plus"></i> إنشاء الحساب
+                    </button>
+                </form>
+
+                <div class="auth-links">
+                    <p>لديك حساب بالفعل؟ <a href="login.html" class="signin-link">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').onsubmit = (e) => {
+            e.preventDefault();
+
+            // 1. أخذ البيانات من الصفحة
+            let newUser = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            // 2. تحديث قائمة المستخدمين
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            users.push(newUser);
+
+            // 3. حفظ البيانات في المتصفح
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+            alert('تم إنشاء الحساب بنجاح!');
+            location.href = 'index.html';
+        };
+    </script>
+</body>
+
+</html>

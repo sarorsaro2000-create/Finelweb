@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تواصل معنا - Edu Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Cairo + Tajawal -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="assets/images/edu_track_logo.png" alt="شعار Edu Track" class="logo-img">
+                <span>Edu Track</span>
+            </div>
+            <div class="navbar-center">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="courses.html" class="nav-link">الدورات</a></li>
+
+                    <li><a href="contact.html" class="nav-link active">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn-login" style="text-decoration: none;"><i
+                        class="fas fa-sign-in-alt"></i>تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>تواصل معنا</h1>
+            <p>نحن هنا لمساعدتك. لا تتردد في التواصل معنا بأي استفسار أو اقتراح</p>
+        </div>
+    </section>
+
+    <!-- Contact Page Content -->
+    <div class="contact-page-container">
+        <div class="contact-page-content">
+
+            <div class="contact-page-grid">
+                <!-- Contact Information -->
+                <div class="contact-info-section">
+                    <h2>معلومات التواصل</h2>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <h3>البريد الإلكتروني</h3>
+                            <p><a href="mailto:info@manarat.com" class="contact-detail-link">edutrack@gmail.com</a></p>
+                            <p><a href="mailto:support@manarat.com" class="contact-detail-link">edutrack@yahoo.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <h3>رقم الهاتف</h3>
+                            <p><a href="tel:+218 91 1122334" class="contact-detail-link">1122334 91 218+</a></p>
+                            <p><a href="tel:+218 92 1122334" class="contact-detail-link">1122334 92 218+</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <h3>العنوان</h3>
+                            <p>ليبيا - العاصمة طرابلس </p>
+                            <p>طرابلس- بن عاشور </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <h3>ساعات العمل</h3>
+                            <p>السبت - الخميس: 9:00 صباحاً - 6:00 مساءً</p>
+                            <p>الجمعة: مغلق</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h3>تابعنا على وسائل التواصل</h3>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h2>أرسل لنا رسالة</h2>
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">الاسم الكامل</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">الموضوع</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+
+                        <div class="business-hours">
+                            <h4><i class="fas fa-info-circle"></i> وقت الرد</h4>
+                            <p>سيتم الرد على رسالتك خلال 24 ساعة عمل</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Edu Track. جميع الحقوق محفوظة.</p>
+            <ul class="footer-links">
+                <li><a href="#">سياسة الخصوصية</a></li>
+                <li><a href="#">شروط الاستخدام</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Simplified JavaScript for beginners
+        function handleContactForm(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get form data (optional, just for demonstration)
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+
+            // Display a simple alert message
+            alert(`شكراً لك يا ${name} على رسالتك! سيتم التواصل معك قريباً على ${email}.`);
+
+            // Clear the form
+            event.target.reset();
+        }
+    </script>
+    <!-- نظام التحكم في المستخدم (مبسط للمبتدئين) -->
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.href = 'index.html';
+        }
+
+        function initAuth() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            const nav = document.querySelector('.nav-buttons');
+
+            if (user) {
+                if (nav) nav.innerHTML = `<span style="margin-left:10px; font-weight:600; color:var(--primary-color);">مرحباً ${user.username || user.email}</span> 
+                    <a href='#' onclick='logout();return false;' class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </a>`;
+            } else {
+                if (nav) nav.innerHTML = `<a href='login.html' class='btn-login' style='text-decoration:none;'>
+                    <i class='fas fa-sign-in-alt'></i> تسجيل الدخول</a>`;
+            }
+        }
+        initAuth();
+    </script>
+</body>
+
+</html>

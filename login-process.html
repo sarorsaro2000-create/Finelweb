@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - Edu Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-section">
+                    <img src="assets/images/edu_track_logo.png" alt="Edu Track" class="auth-logo">
+                </div>
+                <h2>مرحباً بك</h2>
+                <p>تسجيل الدخول إلى حسابك</p>
+            </div>
+
+            <div class="auth-form-container">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني أو اسم المستخدم
+                        </label>
+                        <input type="text" id="email" required placeholder="أدخل بريدك أو اسم المستخدم"
+                            class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password" required placeholder="أدخل كلمة المرور"
+                                class="form-input">
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-login-submit">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <div class="auth-links">
+                    <p>ليس لديك حساب؟ <a href="signup.html" class="signup-link">إنشاء حساب جديد</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            let email = document.getElementById('email').value.trim().toLowerCase();
+            let pass = document.getElementById('password').value;
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            let user = users.find(u => (u.email?.toLowerCase() === email || u.username?.toLowerCase() === email) && u.password === pass);
+
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                let next = new URLSearchParams(window.location.search).get('next') || 'index.html';
+                location.href = next;
+            } else {
+                alert('خطأ في الحساب أو كلمة المرور!');
+            }
+        };
+
+        function togglePassword() {
+            let input = document.getElementById('password');
+            let icon = document.querySelector('.toggle-password i');
+            input.type = input.type === 'password' ? 'text' : 'password';
+            icon.className = "fas fa-eye" + (input.type === 'password' ? '' : '-slash');
+        }
+    </script>
+</body>
+
+</html>

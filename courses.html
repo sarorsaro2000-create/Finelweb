@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الدورات - Edu Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Cairo + Tajawal -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    <!-- Pure CSS State Triggers (Radio Hack) -->
+    <input type="radio" name="page-state" id="trigger-none" class="state-trigger" checked>
+    <input type="radio" name="page-state" id="trigger-modal" class="state-trigger">
+    <input type="radio" name="page-state" id="trigger-success" class="state-trigger">
+
+    <!-- Premium Success Banner -->
+    <div class="premium-success-banner">
+        <div class="success-content-wrapper">
+            <div class="success-icon-circle">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="success-text">
+                <h4>تم التسجيل بنجاح!</h4>
+                <p>شكراً لثقتك بنا. فريقنا سيقوم بالتواصل معك قريباً.</p>
+            </div>
+            <label for="trigger-none" class="close-banner-label">&times;</label>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="assets/images/edu_track_logo.png" alt="شعار Edu Track" class="logo-img">
+                <span>Edu Track</span>
+            </div>
+            <div class="navbar-center">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="courses.html" class="nav-link active">الدورات</a></li>
+                    <li><a href="instructors.html" class="nav-link">الأساتذة</a></li>
+                    <li><a href="contact.html" class="nav-link">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn-login" style="text-decoration: none;"><i
+                        class="fas fa-sign-in-alt"></i>تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Courses Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>استكشف الدورات</h1>
+            <p>اختر من بين مئات الدورات المتخصصة</p>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="ابحث عن دورة..." class="search-input"
+                    onkeyup="filterCourses()">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category-filter">التخصص:</label>
+                    <select id="category-filter" onchange="filterCourses()">
+                        <option value="">جميع التخصصات</option>
+                        <option value="البرمجة">البرمجة</option>
+                        <option value="التصميم">التصميم</option>
+                        <option value="الأعمال">الأعمال</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetFilters()">إعادة تعيين</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-grid" id="courses-grid">
+                <!-- Course Card 1 -->
+                <div class="course-card" data-category="البرمجة">
+                    <img src="assets/image/photo_2025-12-22_00-21-14.jpg" alt="أساسيات JavaScript"
+                        class="course-card-image">
+                    <div class="course-card-body">
+                        <div class="course-card-category">البرمجة</div>
+
+                        <h3 class="course-card-title">أساسيات JavaScript</h3>
+                        <div class="course-card-meta">
+                            <span>⏱️ 10 ساعات</span>
+                            <span>👥 1200 طالب</span>
+                        </div>
+                        <p class="course-description">دورة شاملة للمبتدئين في JavaScript تغطي الأساسيات والمفاهيم
+                            المتقدمة.</p>
+                        <div class="doctors-preview">
+                            <h4>المحاضرون</h4>
+                            <div class="doctors-list">
+                                <div class="doctor-item">
+                                    <img src="assets/image/photo_2025-12-21_20-58-27.jpg" alt="أحمد محمود"
+                                        class="doctor-avatar">
+                                    <div class="doctor-info-small">
+                                        <div class="doctor-name">أحمد محمود</div>
+                                        <div class="doctor-title">دكتور في هندسة البرمجيات</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-card-footer">
+                            <span class="course-price">150.00 د.ل</span>
+                            <a href="ddddd.html" class="btn btn-primary btn-small">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card" data-category="التصميم">
+                    <img src="assets/image/photo_2025-12-21_23-47-10.jpg" alt="تصميم واجهات المستخدم (UI)"
+                        class="course-card-image">
+                    <div class="course-card-body">
+                        <div class="course-card-category">التصميم</div>
+
+                        <h3 class="course-card-title">تصميم واجهات المستخدم (UI)</h3>
+                        <div class="course-card-meta">
+                            <span>⏱️ 15 ساعة</span>
+                            <span>👥 850 طالب</span>
+                        </div>
+                        <p class="course-description">تعلم كيفية تصميم واجهات مستخدم جذابة وسهلة الاستخدام باستخدام
+                            Figma.</p>
+                        <div class="doctors-preview">
+                            <h4>المحاضرون</h4>
+                            <div class="doctors-list">
+                                <div class="doctor-item">
+                                    <img src="assets/image/photo_2025-12-21_20-58-29.jpg" alt="فاطمة علي"
+                                        class="doctor-avatar">
+                                    <div class="doctor-info-small">
+                                        <div class="doctor-name">فاطمة علي</div>
+                                        <div class="doctor-title">دكتورة في تصميم الجرافيكس</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-card-footer">
+                            <span class="course-price">280.00 د.ل</span>
+                            <a href="ddddd.html" class="btn btn-primary btn-small">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card" data-category="الأعمال">
+                    <img src="assets/image/photo_2025-12-22_00-21-17.jpg" alt="إدارة المشاريع الاحترافية"
+                        class="course-card-image">
+                    <div class="course-card-body">
+                        <div class="course-card-category">الأعمال</div>
+
+                        <h3 class="course-card-title">إدارة المشاريع الاحترافية</h3>
+                        <div class="course-card-meta">
+                            <span>⏱️ 12 ساعة</span>
+                            <span>👥 950 طالب</span>
+                        </div>
+                        <p class="course-description">دورة متقدمة في إدارة المشاريع تغطي منهجيات Agile و Scrum.</p>
+                        <div class="doctors-preview">
+                            <h4>المحاضرون</h4>
+                            <div class="doctors-list">
+                                <div class="doctor-item">
+                                    <img src="assets/image/photo_2025-12-21_20-58-42.jpg" alt="محمد سالم"
+                                        class="doctor-avatar">
+                                    <div class="doctor-info-small">
+                                        <div class="doctor-name">محمد سالم</div>
+                                        <div class="doctor-title">دكتور في إدارة الأعمال</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-card-footer">
+                            <span class="course-price">220.00 د.ل</span>
+                            <a href="ddddd.html" class="btn btn-primary btn-small">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card" data-category="البرمجة">
+                    <img src="assets/image/photo_2025-12-21_23-53-32.jpg" alt="البرمجة بلغة Python"
+                        class="course-card-image">
+                    <div class="course-card-body">
+                        <div class="course-card-category">البرمجة</div>
+
+                        <h3 class="course-card-title">البرمجة بلغة Python</h3>
+                        <div class="course-card-meta">
+                            <span>⏱️ 11 ساعة</span>
+                            <span>👥 1500 طالب</span>
+                        </div>
+                        <p class="course-description">كورس شامل لأساسيات ومفاهيم Python، مناسب للمبتدئين في عالم
+                            البرمجة.</p>
+                        <div class="doctors-preview">
+                            <h4>المحاضرون</h4>
+                            <div class="doctors-list">
+                                <div class="doctor-item">
+                                    <img src="assets/image/photo_2025-12-21_20-58-38.jpg" alt="سارة إبراهيم"
+                                        class="doctor-avatar">
+                                    <div class="doctor-info-small">
+                                        <div class="doctor-name">سارة إبراهيم</div>
+                                        <div class="doctor-title">دكتورة في الذكاء الاصطناعي</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-card-footer">
+                            <span class="course-price">170.00 د.ل</span>
+                            <a href="ddddd.html" class="btn btn-primary btn-small">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="course-card" data-category="التصميم">
+                    <img src="assets/image/photo_2025-12-22_00-11-17.jpg" alt="CSS المتقدم" class="course-card-image">
+                    <div class="course-card-body">
+                        <div class="course-card-category">التصميم</div>
+
+                        <h3 class="course-card-title">CSS المتقدم</h3>
+                        <div class="course-card-meta">
+                            <span>⏱️ 9 ساعات</span>
+                            <span>👥 780 طالب</span>
+                        </div>
+                        <p class="course-description">تعلم تقنيات متقدمة في CSS مثل Flexbox و Grid لإنشاء تصاميم ويب
+                            حديثة.</p>
+                        <div class="doctors-preview">
+                            <h4>المحاضرون</h4>
+                            <div class="doctors-list">
+                                <div class="doctor-item">
+                                    <img src="assets/image/photo_2025-12-21_20-58-20.jpg" alt="علي حسن"
+                                        class="doctor-avatar">
+                                    <div class="doctor-info-small">
+                                        <div class="doctor-name">علي حسن</div>
+                                        <div class="doctor-title">دكتور في تصميم الويب</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-card-footer">
+                            <span class="course-price">210.00 د.ل</span>
+                            <a href="ddddd.html" class="btn btn-primary btn-small">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 6 -->
+                <div class="course-card" data-category="الأعمال">
+                    <img src="assets/image/photo_2025-12-22_01-16-51.jpg" alt="التسويق الرقمي الشامل"
+                        class="course-card-image">
+                    <div class="course-card-body">
+                        <div class="course-card-category">الأعمال</div>
+
+                        <h3 class="course-card-title">التسويق الرقمي الشامل</h3>
+                        <div class="course-card-meta">
+                            <span>⏱️ 14 ساعة</span>
+                            <span>👥 1100 طالب</span>
+                        </div>
+                        <p class="course-description">استراتيجيات التسويق عبر الإنترنت، بما في ذلك SEO ووسائل التواصل
+                            الاجتماعي.</p>
+                        <div class="doctors-preview">
+                            <h4>المحاضرون</h4>
+                            <div class="doctors-list">
+                                <div class="doctor-item">
+                                    <img src="assets/image/photo_2025-12-21_22-30-53 (2).jpg" alt="ليلى محمد"
+                                        class="doctor-avatar">
+                                    <div class="doctor-info-small">
+                                        <div class="doctor-name">ليلى محمد</div>
+                                        <div class="doctor-title">دكتورة في التسويق الرقمي</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-card-footer">
+                            <span class="course-price">250.00 د.ل</span>
+                            <a href="ddddd.html" class="btn btn-primary btn-small">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Edu Track. جميع الحقوق محفوظة.</p>
+            <ul class="footer-links">
+                <li><a href="#">سياسة الخصوصية</a></li>
+                <li><a href="#">شروط الاستخدام</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        function filterCourses() {
+            let q = $('search-input').value.toLowerCase(), cat = $('category-filter').value;
+            document.querySelectorAll('.course-card').forEach(c =>
+                c.style.display = c.innerText.toLowerCase().includes(q) && (!cat || c.dataset.category == cat) ? '' : 'none');
+        }
+        function resetFilters() { $('search-input').value = $('category-filter').value = ''; filterCourses(); }
+        function logout() { localStorage.removeItem('currentUser'); location.href = 'index.html'; }
+        function initAuth() {
+            let u = JSON.parse(localStorage.getItem('currentUser')), n = document.querySelector('.nav-buttons');
+            if (n) {
+                if (u) {
+                    n.innerHTML = `<span style="margin-left:10px; font-weight:600; color:var(--primary-color);">مرحباً ${u.username || u.email}</span> 
+                        <a href='#' onclick='logout();return false;' class="btn-logout">
+                            <i class="fas fa-sign-out-alt"></i> خروج
+                        </a>`;
+                } else {
+                    n.innerHTML = `<a href="login.html" class="btn-login" style="text-decoration:none;"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>`;
+                }
+            }
+            if (u) {
+                document.querySelectorAll('.btn-primary').forEach(b => {
+                    if (b.innerText.includes('التفاصيل') || b.innerText.includes('اكتشف')) return;
+                    b.classList.remove('btn-primary');
+                    b.classList.add('btn-login');
+                });
+            }
+            document.addEventListener('click', e => {
+                let a = e.target.closest('a');
+                if (a && a.href.includes('course-details-') && !u) (e.preventDefault(), location.href = 'login.html?next=' + encodeURIComponent(a.href));
+            });
+        }
+        initAuth();
+    </script>
+</body>
+
+</html>

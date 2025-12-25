@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الأساتذة المميزين - Edu Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Cairo + Tajawal -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="assets/images/edu_track_logo.png" alt="شعار Edu Track" class="logo-img">
+                <span>Edu Track</span>
+            </div>
+            <div class="navbar-center">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="courses.html" class="nav-link">الدورات</a></li>
+                    <li><a href="instructors.html" class="nav-link active">الأساتذة</a></li>
+                    <li><a href="contact.html" class="nav-link">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn-login" style="text-decoration: none;"><i
+                        class="fas fa-sign-in-alt"></i>تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Instructors Hero Section -->
+    <section class="instructors-hero">
+        <div class="instructors-hero-content">
+            <h1>أساتذتنا المميزين</h1>
+            <h2>اختر أساتذك المفضل و انضم إلى الدورات التي يقدمونها على المنصة</h2>
+        </div>
+    </section>
+
+    <!-- Instructors Grid -->
+    <section class="instructors-section">
+        <div class="instructors-container">
+            <div class="instructors-grid" id="instructors-grid">
+                <!-- Static Instructor Cards based on data.js -->
+                <div class="instructor-card">
+                    <img src="assets/image/photo_2025-12-21_20-58-27.jpg" alt="أحمد محمود"
+                        class="instructor-card-image">
+                    <div class="instructor-card-content">
+                        <h3 class="instructor-card-name">م. أحمد محمود</h3>
+                        <p class="instructor-card-title">دكتور في هندسة البرمجيات</p>
+                        <div class="instructor-specialties">
+                            <span class="specialty-badge">JavaScript</span>
+                            <span class="specialty-badge">React</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <img src="assets/image/photo_2025-12-21_20-58-29.jpg" alt="فاطمة علي" class="instructor-card-image">
+                    <div class="instructor-card-content">
+                        <h3 class="instructor-card-name">د. فاطمة علي</h3>
+                        <p class="instructor-card-title">دكتورة في تصميم الجرافيكس</p>
+                        <div class="instructor-specialties">
+                            <span class="specialty-badge">UI/UX Design</span>
+                            <span class="specialty-badge">Figma</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <img src="assets/image/photo_2025-12-21_20-58-42.jpg" alt="محمد سالم" class="instructor-card-image">
+                    <div class="instructor-card-content">
+                        <h3 class="instructor-card-name">د. محمد سالم</h3>
+                        <p class="instructor-card-title">دكتور في إدارة الأعمال</p>
+                        <div class="instructor-specialties">
+                            <span class="specialty-badge">Project Management</span>
+                            <span class="specialty-badge">Business Strategy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <img src="assets/image/photo_2025-12-21_20-58-38.jpg" alt="سارة إبراهيم"
+                        class="instructor-card-image">
+                    <div class="instructor-card-content">
+                        <h3 class="instructor-card-name">د. سارة إبراهيم</h3>
+                        <p class="instructor-card-title">دكتورة في الذكاء الاصطناعي</p>
+                        <div class="instructor-specialties">
+                            <span class="specialty-badge">Python</span>
+                            <span class="specialty-badge">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <img src="assets/image/photo_2025-12-21_20-58-20.jpg" alt="علي حسن" class="instructor-card-image">
+                    <div class="instructor-card-content">
+                        <h3 class="instructor-card-name">م. علي حسن</h3>
+                        <p class="instructor-card-title">دكتور في تصميم الويب</p>
+                        <div class="instructor-specialties">
+                            <span class="specialty-badge">Web Design</span>
+                            <span class="specialty-badge">CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <img src="assets/image/photo_2025-12-21_22-30-53 (2).jpg" alt="ليلى محمد"
+                        class="instructor-card-image">
+                    <div class="instructor-card-content">
+                        <h3 class="instructor-card-name">د. ليلى محمد</h3>
+                        <p class="instructor-card-title">دكتورة في التسويق الرقمي</p>
+                        <div class="instructor-specialties">
+                            <span class="specialty-badge">Digital Marketing</span>
+                            <span class="specialty-badge">SEO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Edu Track. جميع الحقوق محفوظة.</p>
+            <ul class="footer-links">
+                <li><a href="#">سياسة الخصوصية</a></li>
+                <li><a href="#">شروط الاستخدام</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </footer>
+    <!-- نظام التحكم في المستخدم (مبسط للمبتدئين) -->
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.href = 'index.html';
+        }
+
+        function initAuth() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            const nav = document.querySelector('.nav-buttons');
+
+            if (user) {
+                if (nav) nav.innerHTML = `<span style="margin-left:10px; font-weight:600; color:var(--primary-color);">مرحباً ${user.username || user.email}</span> 
+                    <a href='#' onclick='logout();return false;' class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </a>`;
+            } else {
+                if (nav) nav.innerHTML = `<a href='login.html' class='btn-login' style='text-decoration:none;'>
+                    <i class='fas fa-sign-in-alt'></i> تسجيل الدخول</a>`;
+            }
+        }
+        initAuth();
+    </script>
+</body>
+
+</html>
